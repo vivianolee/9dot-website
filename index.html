@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="주식회사 나인닷은 DLIVE 9, KASA9, 카사 견적앱, 울타리를 만드는 소프트웨어·디자인 회사입니다.">
 <meta name="theme-color" content="#f4f1ea">
-<meta property="og:title" content="9DOT 나인닷 | 좋은 아이디어를 실제로 작동하게">
-<meta property="og:description" content="자동 주차 기록 앱 DLIVE 9부터 인테리어 플랫폼 KASA9까지, 나인닷이 만드는 제품을 소개합니다.">
+<meta property="og:title" content="9DOT 나인닷 | 더 편한 생활, 더 여유로운 하루">
+<meta property="og:description" content="운전, 인테리어, 시공 업무와 돌봄의 번거로움을 줄이는 나인닷의 제품을 소개합니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://9dot.life/">
 <link rel="canonical" href="https://9dot.life/">
@@ -83,67 +83,36 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .dot-grid span:nth-child(9) { background: #fa7c4b; box-shadow: 0 5px #bd5832; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 18px; }
 .section-heading h2, .about h2, .contact h2 { font-size: clamp(1.7rem, 3.1vw, 2.55rem); line-height: 1.2; letter-spacing: -.055em; }
-.feature {
-  color: #fbf6ef;
-  background: #242321;
-  border-radius: 26px;
-  padding: clamp(28px, 5vw, 68px);
+.product-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr);
-  gap: clamp(20px, 5vw, 70px);
-  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 14px;
 }
-.feature-copy { min-width: 0; }
-.feature h3 { font: 800 clamp(2.85rem, 6.8vw, 6.1rem)/1 Arial, sans-serif; letter-spacing: -.072em; margin: 8px 0 18px; }
-.feature h3 span { color: var(--orange); }
-.product-category { font-size: 14px; font-weight: 700; }
-.feature .product-category { color: #ffc9ad; }
-.feature-intro { font-size: clamp(1.07rem, 2.25vw, 1.58rem); line-height: 1.4; font-weight: 740; letter-spacing: -.03em; }
-.feature-list { display: grid; list-style: none; padding: 0; margin: 23px 0 25px; color: #ddd6cc; }
-.feature-list li { padding: 9px 0; border-top: 1px solid #4c4741; font-size: 15px; }
-.feature-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
-.feature-links .pill-link { color: #211b17; background: var(--orange); }
-.feature-links .pill-link:hover { background: #ff9d75; }
-.feature-links .status { color: #f4c5ad; font-size: 13px; }
-.feature-visual {
-  min-height: 360px;
-  display: grid;
-  place-items: center;
-  border-radius: 18px;
-  background: radial-gradient(circle at 65% 38%, #734c39, transparent 63%), radial-gradient(circle at 22% 83%, #3c3028, #302c29 74%);
-}
-.phone {
-  width: min(208px, 72%);
-  color: #f9f8f3;
-  background: #17181c;
-  border: 1px solid #6f6158;
-  box-shadow: 0 14px 30px #15131088;
-  border-radius: 28px;
-  padding: 17px 13px 14px;
-  transform: rotate(-5deg);
-  font-size: 12px;
-}
-.phone h4 { margin: 9px 0 8px; font-size: 12px; font-weight: 600; }
-.phone-logo { font: 800 16px/1 Arial, sans-serif; letter-spacing: .02em; }
-.phone-logo span { color: var(--orange); }
-.parking-visual { background: #272835; border: 1px solid #373943; border-radius: 13px; padding: 10px 8px 8px; text-align: center; }
-.parking-ring { display: grid; place-items: center; width: 82%; aspect-ratio: 1; margin-inline: auto; border-radius: 50%; background: repeating-radial-gradient(circle, #52525c 0 1px, #242531 1px 17px); border: 1px solid #595a64; }
-.parking-ring b { display: grid; place-items: center; width: 45%; aspect-ratio: 1; background: var(--orange); border-radius: 12px; color: #1d1c1c; font: 800 clamp(17px, 3vw, 30px)/1 Arial, sans-serif; transform: rotate(-9deg); }
-.phone-actions { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
-.phone-actions span { display: inline-grid; place-items: center; flex: 1; min-height: 26px; padding: 3px; border-radius: 5px; background: #363740; font-size: 10px; }
-.phone-note { text-align: center; margin-top: 8px; font-size: 10px; color: #d9d2ca; }
-.product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
 .product {
-  display: flex; flex-direction: column; align-items: flex-start;
-  min-width: 0; border: 1px solid var(--line); border-radius: 18px;
-  background: #fbf9f4; padding: clamp(20px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fbf9f4;
+  padding: clamp(22px, 3.5vw, 42px);
 }
-.product.kasa9 { background: #e9ece0; border-color: #d5dbcc; }
-.product.ultari { background: #f1e9df; }
-.product .product-category { color: var(--muted); }
-.product h3 { font-size: clamp(1.65rem, 3vw, 2.55rem); letter-spacing: -.065em; line-height: 1.1; margin: 11px 0 14px; }
-.product p + .status, .product .inline-link { margin-top: auto; }
-.product-description { margin-bottom: 15px; color: #4d4b45; font-size: 15px; }
+.product-category { color: var(--muted); font-size: 14px; font-weight: 700; }
+.product h3 { font-size: clamp(1.7rem, 3.2vw, 2.7rem); letter-spacing: -.065em; line-height: 1.15; margin: 9px 0 12px; }
+.product-description { color: #4d4b45; font-size: 15px; margin-bottom: 18px; }
+.product-bottom {
+  width: 100%;
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 14px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
 .inline-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--dark-orange); font-weight: 740; }
 .product .status { font-size: 13px; font-weight: 680; color: var(--muted); }
 .section-space { margin-top: clamp(66px, 10vw, 128px); }
@@ -169,9 +138,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
   :root { --shell: calc(100% - 40px); }
   .hero { grid-template-columns: minmax(0,1fr) minmax(0,.45fr); gap: 18px; }
   .hero-art { border-radius: 16px; }
-  .feature { grid-template-columns: minmax(0,1fr) minmax(0,.74fr); }
-  .feature-visual { min-height: 295px; }
-  .product-grid { grid-template-columns: 1fr; gap: 10px; }
+  .product-grid { gap: 10px; }
 }
 @media (max-width: 560px) {
   :root { --shell: calc(100% - 32px); }
@@ -183,10 +150,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
   .hero-art { aspect-ratio: 2.8 / 1; }
   .hero-art::before { inset: 8% auto; width: auto; aspect-ratio: 1; }
   .dot-grid { width: 23%; }
-  .feature { grid-template-columns: 1fr; padding: 21px; border-radius: 18px; gap: 21px; }
-  .feature h3 { margin-bottom: 12px; }
-  .feature-visual { min-height: 250px; }
-  .phone { width: 148px; }
+  .product-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
   .business-grid, .about, .contact { grid-template-columns: 1fr; gap: 15px; }
   .footer-row { align-items: flex-start; flex-direction: column; }
 }
@@ -208,8 +172,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 <main id="main">
   <section class="hero wrap" aria-labelledby="hero-title">
     <div>
-      <h1 id="hero-title">좋은 아이디어를<br>실제로 작동하게.</h1>
-      <p>충남 금산에서 웹·모바일 서비스와 AI 소프트웨어를 만들고, 화면과 공간을 디자인합니다.</p>
+      <h1 id="hero-title">더 편한 생활,<br>더 여유로운 하루.</h1>
+      <p>운전과 인테리어, 시공 업무와 돌봄에서 번거로운 일을 줄이는 소프트웨어를 만듭니다.</p>
       <a class="pill-link" href="#products">나인닷 제품 보기</a>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -223,48 +187,35 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 
   <section class="wrap" id="products" aria-labelledby="products-title">
     <div class="section-heading"><h2 id="products-title">나인닷의 제품</h2></div>
-    <article class="feature" id="dlive9" aria-labelledby="dlive-title">
-      <div class="feature-copy">
-        <p class="product-category">운전 생활 앱</p>
-        <h3 id="dlive-title">DLIVE <span>9</span></h3>
-        <p class="feature-intro">주차한 곳과 다시 가고 싶은 곳을 한 앱에.</p>
-        <ul class="feature-list">
-          <li>차량 블루투스 연결이 끊기면 주차 위치를 자동 기록</li>
-          <li>음성으로 맛집·카페·출사지를 저장하고 검색</li>
-          <li>주차 위치 길 안내, 정비 기록과 검사 일정 관리</li>
-        </ul>
-        <div class="feature-links">
-          <a class="pill-link" href="mailto:9dot2026@gmail.com?subject=DLIVE%209%20%EB%AC%B8%EC%9D%98">DLIVE 9 문의</a>
+    <div class="product-grid">
+      <article class="product" id="kasa9" aria-labelledby="kasa9-title">
+        <p class="product-category">인테리어 플랫폼</p><h3 id="kasa9-title">KASA9</h3>
+        <p class="product-description">거실과 침실에 벽지·바닥재를 적용하고 예상견적을 확인합니다. 매거진, 브랜드관과 재고특가도 이용할 수 있습니다.</p>
+        <div class="product-bottom"><a class="inline-link" href="https://kasa9.co.kr">KASA9 바로가기</a></div>
+      </article>
+      <article class="product" id="dlive9" aria-labelledby="dlive-title">
+        <p class="product-category">운전 생활 앱</p><h3 id="dlive-title">DLIVE 9</h3>
+        <p class="product-description">주차 위치를 자동으로 기록하고 길을 안내합니다. 맛집·카페·출사지를 음성으로 저장하고 정비 기록과 검사 일정을 관리할 수 있습니다.</p>
+        <div class="product-bottom">
+          <a class="inline-link" href="mailto:9dot2026@gmail.com?subject=DLIVE%209%20%EB%AC%B8%EC%9D%98">DLIVE 9 문의</a>
           <span class="status">출시 준비 중</span>
         </div>
-      </div>
-      <div class="feature-visual" aria-hidden="true">
-        <div class="phone">
-          <div class="phone-logo">DLIVE <span>9</span></div>
-          <h4>최근 주차</h4>
-          <div class="parking-visual">
-            <div class="parking-ring"><b>P</b></div>
-            <div class="phone-actions"><span>길 안내</span><span>지하층 사진</span></div>
-          </div>
-          <p class="phone-note">화면 예시</p>
-        </div>
-      </div>
-    </article>
-    <div class="product-grid">
-      <article class="product kasa9">
-        <p class="product-category">인테리어 플랫폼</p><h3>KASA9</h3>
-        <p class="product-description">거실과 침실에 벽지·바닥재를 적용하고 예상견적을 확인합니다. 매거진, 브랜드관과 재고특가도 이용할 수 있습니다.</p>
-        <a class="inline-link" href="https://kasa9.co.kr">KASA9 바로가기</a>
       </article>
-      <article class="product">
-        <p class="product-category">시공업체용 견적앱</p><h3>카사 견적앱</h3>
+      <article class="product" id="kasa" aria-labelledby="kasa-title">
+        <p class="product-category">시공업체용 견적앱</p><h3 id="kasa-title">카사 견적앱</h3>
         <p class="product-description">도배와 바닥재 등 공종별 견적을 작성하고, 고객과 견적 내역을 관리합니다.</p>
-        <p class="status">시험 운영 중</p>
+        <div class="product-bottom">
+          <a class="inline-link" href="mailto:9dot2026@gmail.com?subject=%EC%B9%B4%EC%82%AC%20%EA%B2%AC%EC%A0%81%EC%95%B1%20%EB%AC%B8%EC%9D%98">카사 견적앱 문의</a>
+          <span class="status">시험 운영 중</span>
+        </div>
       </article>
-      <article class="product ultari">
-        <p class="product-category">어르신 돌봄 서비스</p><h3>울타리</h3>
-        <p class="product-description">홈캠과 허브, 보호자 앱을 연결해 어르신의 생활 기록과 알림을 확인할 수 있도록 개발하고 있습니다.</p>
-        <p class="status">개발·테스트 중</p>
+      <article class="product" id="ultari" aria-labelledby="ultari-title">
+        <p class="product-category">어르신 돌봄 서비스</p><h3 id="ultari-title">울타리</h3>
+        <p class="product-description">홈캠과 허브, 보호자 앱을 연결해 어르신의 일상 기록과 알림을 확인할 수 있도록 개발하고 있습니다.</p>
+        <div class="product-bottom">
+          <a class="inline-link" href="mailto:9dot2026@gmail.com?subject=%EC%9A%B8%ED%83%80%EB%A6%AC%20%EB%AC%B8%EC%9D%98">울타리 문의</a>
+          <span class="status">개발·테스트 중</span>
+        </div>
       </article>
     </div>
   </section>
