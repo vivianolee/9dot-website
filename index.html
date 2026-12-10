@@ -54,7 +54,7 @@ a { color: inherit; text-decoration: none; }
 .site-header a:focus-visible { outline-color: #9b3a18; }
 .nav-wrap { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; padding-block: 8px; white-space: nowrap; }
-.brand-mark { display: block; width: 24px; height: 28px; overflow: hidden; border-radius: 3px; }
+.brand-mark { display: block; width: 24px; height: 28px; }
 .brand-name { font: 800 24px/1 Arial, sans-serif; letter-spacing: -.04em; }
 .primary-nav { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(12px, 2.6vw, 33px); color: #424955; font-size: 14px; font-weight: 630; }
 .primary-nav a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -173,7 +173,15 @@ a { color: inherit; text-decoration: none; }
   <canvas class="header-paint" aria-hidden="true" hidden></canvas>
   <div class="wrap nav-wrap">
     <a class="brand" href="#top" aria-label="9DOT 나인닷 홈">
-      <svg class="brand-mark" aria-hidden="true" viewBox="407 247 425 492"><image href="assets/ninedot-original.png" width="1254" height="1254"/></svg>
+      <svg class="brand-mark" aria-hidden="true" viewBox="0 0 425 492">
+        <defs>
+          <clipPath id="brand-mark-shape">
+            <path d="M150 419 A215 215 0 1 1 424 161 L325 253 A114 114 0 1 0 249 326 Z"/>
+            <path d="M424 183 V311 L239 491 H96 Z M424 384 V491 H316 Z"/>
+          </clipPath>
+        </defs>
+        <image href="assets/ninedot-original.png" x="-407" y="-247" width="1254" height="1254" clip-path="url(#brand-mark-shape)"/>
+      </svg>
       <span class="brand-name">9DOT</span>
     </a>
     <nav class="primary-nav" aria-label="주요 메뉴">
