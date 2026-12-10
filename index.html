@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="주식회사 나인닷은 DLIVE 9, KASA9, 카사 견적앱, 울타리를 만드는 소프트웨어·디자인 회사입니다.">
-<meta name="theme-color" content="#f4f1ea">
+<meta name="theme-color" content="#111318">
 <meta property="og:title" content="9DOT 나인닷 | 더 편한 생활, 더 여유로운 하루">
 <meta property="og:description" content="운전, 인테리어, 시공 업무와 돌봄의 번거로움을 줄이는 나인닷의 제품을 소개합니다.">
 <meta property="og:type" content="website">
@@ -14,158 +14,177 @@
 <title>9DOT 나인닷 | Software &amp; Design</title>
 <style>
 :root {
-  --paper: #f4f1ea;
-  --ink: #201f1d;
-  --muted: #58564e;
-  --line: #d8d2c7;
-  --orange: #ff8050;
-  --dark-orange: #963915;
-  --shell: min(1200px, calc(100% - 88px));
+  color-scheme: dark;
+  --bg: #111318;
+  --surface: #191d25;
+  --ink: #f6f5f2;
+  --muted: #b4bac5;
+  --line: #343944;
+  --orange: #ff9368;
+  --shell: min(1280px, calc(100% - 80px));
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: 22px; }
+html { scroll-padding-top: 20px; }
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
-  font: 16px/1.65 "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  font: 16px/1.6 "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   overflow-wrap: anywhere;
   word-break: keep-all;
 }
-h1, h2, h3, p, dl, dd, ul { margin: 0; }
+h1, h2, h3, p, dl, dd { margin: 0; }
 a { color: inherit; text-decoration: none; }
-a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+:where(a, button, select, textarea):focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 .wrap { width: var(--shell); margin-inline: auto; }
-.skip-link { position: absolute; left: 12px; top: -100px; z-index: 5; padding: 12px; background: white; }
+.skip-link { position: absolute; left: 12px; top: -100px; z-index: 5; padding: 10px 14px; background: var(--surface); }
 .skip-link:focus { top: 12px; }
 .site-header { border-bottom: 1px solid var(--line); }
-.nav-wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; padding: 9px 0; white-space: nowrap; }
-.brand-mark { display: block; width: 27px; height: 31px; overflow: hidden; mix-blend-mode: multiply; }
-.brand-name { font: 800 23px/1 Arial, sans-serif; letter-spacing: -.045em; }
-.primary-nav { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(14px, 3vw, 36px); font-size: 14px; font-weight: 650; }
+.nav-wrap { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; padding-block: 8px; white-space: nowrap; }
+.brand-mark { display: block; width: 24px; height: 28px; overflow: hidden; border-radius: 3px; }
+.brand-name { font: 800 24px/1 Arial, sans-serif; letter-spacing: -.04em; }
+.primary-nav { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(12px, 2.6vw, 33px); color: var(--muted); font-size: 14px; font-weight: 630; }
 .primary-nav a { display: inline-flex; align-items: center; min-height: 44px; }
-.primary-nav a:hover, .inline-link:hover, .footer-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .55fr); align-items: center; gap: 32px; padding-block: clamp(76px, 9vw, 130px); }
-.hero h1 { font-size: clamp(3.05rem, 6.35vw, 5.95rem); line-height: 1.1; letter-spacing: -.08em; font-weight: 820; margin-bottom: 24px; }
-.pill-link { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 10px 19px; border-radius: 99px; font-size: 14px; font-weight: 720; }
-.hero .pill-link { margin-top: 28px; background: var(--ink); color: white; }
-.hero .pill-link:hover { background: #4a3f36; }
+.primary-nav a:hover, .footer-links a:hover { color: var(--ink); }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .61fr);
+  align-items: center;
+  gap: clamp(20px, 5vw, 70px);
+  padding-block: clamp(48px, 7vw, 100px);
+}
+.hero h1 { font-size: clamp(2.52rem, 6.2vw, 5.95rem); line-height: 1.1; letter-spacing: -.071em; font-weight: 820; }
+.hero h1 span { color: var(--orange); }
+.pill-link { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 9px 15px; border-radius: 7px; font: inherit; font-size: 14px; font-weight: 720; }
+.hero .pill-link { margin-top: 23px; background: var(--orange); color: #20120e; }
+.hero .pill-link:hover, .inquiry-form button:hover { background: #ffac8a; }
 .hero-art {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 1.36;
   display: grid;
   place-items: center;
-  background-color: #eae4d9;
-  background-image: linear-gradient(#d3cabb 1px, transparent 1px), linear-gradient(90deg, #d3cabb 1px, transparent 1px);
-  background-size: 12.5% 12.5%;
-  border: 1px solid #d3cabb;
-  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid #45414a;
+  border-radius: 15px;
+  background:
+    radial-gradient(ellipse at 63% 43%, #754b3d8c, transparent 72%),
+    linear-gradient(135deg, #222735, #171a21 76%);
 }
-.hero-art::before { content: ""; position: absolute; z-index: -1; inset: 11%; border: 1px solid #ad9f8d; border-radius: 50%; }
- .dot-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  width: 56%;
+.hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(#bbc5df20 1px, transparent 1px), linear-gradient(90deg, #bbc5df20 1px, transparent 1px);
+  background-position: center;
+  background-size: 32px 32px;
+}
+.hero-art::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46%;
   aspect-ratio: 1;
-  gap: 7%;
-  transform: rotate(-10deg);
+  translate: -50% -50%;
+  z-index: -1;
+  border: 1px solid #ced3df42;
+  border-radius: 50%;
+  box-shadow: 0 0 0 27px #ccd5ff10, 0 0 0 49px #ccd5ff0c;
 }
-.dot-grid span {
-  border-radius: 20%;
-  background: #2b2925;
-  box-shadow: 0 5px #c8bdb0;
+.dot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 31%; aspect-ratio: 1; gap: 10%; rotate: -12deg; }
+.dot-grid span { border-radius: 22%; border: 1px solid #ffffff4a; background: linear-gradient(145deg, #697589, #363d4d); box-shadow: 0 5px 0 #10141bc7; }
+.dot-grid span:nth-child(3), .dot-grid span:nth-child(5), .dot-grid span:nth-child(9) {
+  background: linear-gradient(145deg, #ffbb96, #ef6f41 75%); border-color: #ffd6bc9c; box-shadow: 0 5px 0 #743c2e, 0 0 23px #ff8a5548;
 }
-.dot-grid span:nth-child(3n + 1) { background: #eee8de; box-shadow: inset 0 0 0 1px #bfb2a2, 0 5px #c8bdb0; }
-.dot-grid span:nth-child(3),
-.dot-grid span:nth-child(9) { background: #fa7c4b; box-shadow: 0 5px #bd5832; }
-.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 18px; }
-.section-heading h2, .about h2, .contact h2 { font-size: clamp(1.7rem, 3.1vw, 2.55rem); line-height: 1.2; letter-spacing: -.055em; }
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: 14px;
-}
+.section-heading { margin-bottom: 14px; }
+.section-heading h2, .about h2, .contact h2 { font-size: clamp(1.38rem, 2.55vw, 2rem); line-height: 1.25; letter-spacing: -.045em; }
+.product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
 .product {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   min-width: 0;
+  padding: clamp(16px, 2.2vw, 28px);
   border: 1px solid var(--line);
-  border-radius: 18px;
-  background: #fbf9f4;
-  padding: clamp(22px, 3.5vw, 42px);
+  border-radius: 11px;
+  background: linear-gradient(145deg, #20242d, var(--surface) 76%);
 }
-.product-category { color: var(--muted); font-size: 14px; font-weight: 700; }
-.product h3 { font-size: clamp(1.7rem, 3.2vw, 2.7rem); letter-spacing: -.065em; line-height: 1.15; margin: 9px 0 12px; }
-.product-description { color: #4d4b45; font-size: 15px; margin-bottom: 18px; }
+.product:focus-within, .product:hover { border-color: #a76f5a; }
+.product-category { color: var(--muted); font-size: 14px; font-weight: 650; }
+.product h3 { font-size: clamp(1.42rem, 2.4vw, 2rem); letter-spacing: -.055em; line-height: 1.16; margin: 8px 0 10px; }
+.product-description { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
 .product-bottom {
   width: 100%;
   margin-top: auto;
+  padding-top: 2px;
+  border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0 14px;
-  padding-top: 4px;
-  border-top: 1px solid var(--line);
+  gap: 0 8px;
 }
-.inline-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--dark-orange); font-weight: 740; }
-.product .status { font-size: 13px; font-weight: 680; color: var(--muted); }
-.section-space { margin-top: clamp(66px, 10vw, 128px); }
-.business-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.business-grid article { border-top: 1px solid var(--line); padding-top: 16px; }
-.business-grid h3 { font-size: 19px; margin-bottom: 8px; }
-.business-grid p, .about p, .contact p { color: var(--muted); }
-.about { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: clamp(24px, 6vw, 78px); padding-block: 26px; border-block: 1px solid var(--line); }
-.about p { margin: 12px 0 7px; }
-.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 17px; font-size: 14px; }
-.facts div { min-width: 0; }
-.facts dt { font-size: 13px; font-weight: 750; color: var(--muted); margin-bottom: 2px; }
-.facts .wide { grid-column: 1 / -1; }
-.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 27px 0 40px; }
-.contact p { margin-top: 10px; }
+.inline-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--orange); font-size: 14px; font-weight: 700; }
+.inline-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.product .status { color: var(--muted); font-size: 12px; }
+.section-space { margin-top: clamp(38px, 5.4vw, 72px); }
+.business-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.business-grid article { padding-top: 10px; border-top: 1px solid var(--line); }
+.business-grid h3 { font-size: 17px; margin-bottom: 3px; }
+.business-grid p, .contact p { color: var(--muted); font-size: 14px; }
+.about { border-block: 1px solid var(--line); padding-block: 13px; }
+.company-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 21px; }
+.company-line h2 { font-size: 17px; flex: none; align-self: start; padding-top: 2px; }
+.facts { display: flex; flex-wrap: wrap; gap: 1px 20px; flex: 1 1 680px; align-items: baseline; font-size: 14px; }
+.facts div { display: inline; min-width: 0; }
+.facts dt, .facts dd { display: inline; }
+.facts dt { color: var(--muted); font-size: 13px; font-weight: 630; margin-inline-end: 6px; }
+.facts .inline-link { min-height: 32px; }
+.contact { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: 17px 28px; padding-block: 22px 27px; align-items: start; }
+.contact p { margin-top: 6px; }
 .contact .inline-link { width: fit-content; }
-.inquiry-form { display: grid; align-content: start; gap: 7px; }
+.inquiry-form { display: grid; align-content: start; gap: 6px; }
 .inquiry-form[hidden] { display: none; }
-.inquiry-form label { font-size: 14px; font-weight: 700; }
+.inquiry-form label { font-size: 14px; font-weight: 650; }
 .inquiry-form select, .inquiry-form textarea {
-  width: 100%; min-width: 0; margin: 0 0 6px; padding: 10px 12px;
-  border: 1px solid #bdb6a9; border-radius: 8px;
-  background: #fbf9f4; color: var(--ink); font: inherit;
+  width: 100%; min-width: 0; margin-bottom: 4px; padding: 8px 11px;
+  border: 1px solid #505663; border-radius: 6px;
+  background: var(--surface); color: var(--ink); font: inherit;
 }
 .inquiry-form select { min-height: 44px; }
 .inquiry-form textarea { resize: vertical; }
-.inquiry-form button {
-  justify-self: start; border: 0; cursor: pointer;
-  background: var(--ink); color: white;
-}
-.inquiry-form button:hover { background: #4a3f36; }
-.inquiry-form :is(select, textarea, button):focus-visible { outline: 2px solid var(--dark-orange); outline-offset: 3px; }
-.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-.footer-row, .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 19px; }
-.footer-row { justify-content: space-between; padding-block: 15px; }
+.inquiry-form button { justify-self: start; border: 0; cursor: pointer; background: var(--orange); color: #20120e; }
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.footer-row, .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 17px; }
+.footer-row { justify-content: space-between; padding-block: 8px; }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
-@media (max-width: 790px) {
-  :root { --shell: calc(100% - 40px); }
-  .hero { grid-template-columns: minmax(0,1fr) minmax(0,.45fr); gap: 18px; }
-  .hero-art { border-radius: 16px; }
-  .product-grid { gap: 10px; }
+@media (max-width: 1080px) {
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  :root { --shell: calc(100% - 36px); }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, .44fr); gap: 14px; }
+  .company-line { gap: 5px 18px; }
 }
 @media (max-width: 560px) {
-  :root { --shell: calc(100% - 32px); }
-  .nav-wrap { min-height: 0; flex-wrap: wrap; gap: 0; padding-top: 12px; }
-  .primary-nav { width: 100%; justify-content: space-between; gap: 2px 8px; font-size: 13px; }
-  .hero { padding-block: 44px 49px; grid-template-columns: 1fr; gap: 22px; }
-  .hero h1 { font-size: clamp(2.15rem, 9.3vw, 3.4rem); margin-bottom: 13px; }
-  .hero .pill-link { margin-top: 19px; }
-  .hero-art { aspect-ratio: 2.8 / 1; }
-  .hero-art::before { inset: 8% auto; width: auto; aspect-ratio: 1; }
-  .dot-grid { width: 23%; }
-  .product-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
-  .business-grid, .about, .contact { grid-template-columns: 1fr; gap: 15px; }
+  :root { --shell: calc(100% - 28px); }
+  .nav-wrap { min-height: 0; flex-wrap: wrap; gap: 0; padding-top: 7px; }
+  .primary-nav { width: 100%; justify-content: space-between; gap: 0 6px; font-size: 13px; }
+  .hero { padding-block: 31px 34px; grid-template-columns: 1fr; gap: 17px; }
+  .hero h1 { font-size: clamp(2.12rem, 8.8vw, 3rem); line-height: 1.12; }
+  .hero .pill-link { margin-top: 15px; }
+  .hero-art { aspect-ratio: 3.05; }
+  .hero-art::after { width: 25%; }
+  .dot-grid { width: 19%; }
+  .product-grid, .business-grid, .contact { grid-template-columns: 1fr; }
+  .product-grid { grid-auto-rows: auto; gap: 9px; }
+  .product { padding: 14px; }
+  .product h3 { margin-bottom: 7px; }
+  .product-description { margin-bottom: 9px; }
+  .business-grid { gap: 10px; }
+  .facts { gap: 1px 14px; }
   .footer-row { align-items: flex-start; flex-direction: column; }
 }
 </style>
@@ -186,7 +205,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 <main id="main">
   <section class="hero wrap" aria-labelledby="hero-title">
     <div>
-      <h1 id="hero-title">더 편한 생활,<br>더 여유로운 하루.</h1>
+      <h1 id="hero-title">더 편한 생활,<br><span>더 여유로운 하루.</span></h1>
       <a class="pill-link" href="#products">나인닷 제품 보기</a>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -243,21 +262,19 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
   </section>
 
   <section class="wrap about section-space" id="about" aria-labelledby="about-title">
-    <div>
+    <div class="company-line">
       <h2 id="about-title">회사소개</h2>
-      <p>주식회사 나인닷은 일상에서 쓰는 소프트웨어와 공간을 디자인하는 회사입니다.</p>
-      <a class="inline-link" href="notices.html">전자공고 보기</a>
+      <dl class="facts">
+        <div><dt>회사명</dt><dd>주식회사 나인닷</dd></div>
+        <div><dt>대표자</dt><dd>이환기</dd></div>
+        <div><dt>사업자등록번호</dt><dd>237-81-04418</dd></div>
+        <div><dt>법인등록번호</dt><dd>164211-0004959</dd></div>
+        <div><dt>개업일</dt><dd>2026년 9월 30일</dd></div>
+        <div><dt>본점</dt><dd>충청남도 금산군 금성면 화엄로 329</dd></div>
+        <div><dt>등록 자료</dt><dd><a class="inline-link" href="assets/business-registration.jpg">사업자등록증</a></dd></div>
+        <div><dt>공고</dt><dd><a class="inline-link" href="notices.html">전자공고</a></dd></div>
+      </dl>
     </div>
-    <dl class="facts">
-      <div><dt>회사명</dt><dd>주식회사 나인닷<br>9DOT Co., Ltd.</dd></div>
-      <div><dt>대표자</dt><dd>이환기</dd></div>
-      <div><dt>사업자등록번호</dt><dd>237-81-04418</dd></div>
-      <div><dt>법인등록번호</dt><dd>164211-0004959</dd></div>
-      <div><dt>법인 현황</dt><dd>법인 설립 및 사업자등록 완료</dd></div>
-      <div><dt>개업일</dt><dd>2026년 9월 30일</dd></div>
-      <div class="wide"><dt>본점</dt><dd>충청남도 금산군 금성면 화엄로 329</dd></div>
-      <div class="wide"><dt>등록 자료</dt><dd><a class="inline-link" href="assets/business-registration.jpg">사업자등록증 보기</a></dd></div>
-    </dl>
   </section>
 
   <section class="wrap contact" id="contact" aria-labelledby="contact-title">
