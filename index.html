@@ -41,11 +41,16 @@ a { color: inherit; text-decoration: none; }
 .skip-link { position: absolute; left: 12px; top: -100px; z-index: 5; padding: 10px 14px; background: var(--surface); }
 .skip-link:focus { top: 12px; }
 .site-header {
+  position: relative;
   color-scheme: only light;
   background: #fff;
   color: #191d25;
   border-bottom: 1px solid #d9dde4;
 }
+.header-paint { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.site-header .nav-wrap { position: relative; }
+.site-header.has-header-paint .brand-name,
+.site-header.has-header-paint .primary-nav a span { opacity: 0; }
 .site-header a:focus-visible { outline-color: #9b3a18; }
 .nav-wrap { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; padding-block: 8px; white-space: nowrap; }
@@ -165,13 +170,14 @@ a { color: inherit; text-decoration: none; }
 <body>
 <a class="skip-link" href="#main">본문으로 바로가기</a>
 <header class="site-header" id="top">
+  <canvas class="header-paint" aria-hidden="true" hidden></canvas>
   <div class="wrap nav-wrap">
     <a class="brand" href="#top" aria-label="9DOT 나인닷 홈">
       <svg class="brand-mark" aria-hidden="true" viewBox="407 247 425 492"><image href="assets/ninedot-original.png" width="1254" height="1254"/></svg>
       <span class="brand-name">9DOT</span>
     </a>
     <nav class="primary-nav" aria-label="주요 메뉴">
-      <a href="#products">제품</a><a href="#services">사업 분야</a><a href="#about">회사소개</a><a href="notices.html">전자공고</a><a href="#contact">문의</a>
+      <a href="#products"><span>제품</span></a><a href="#services"><span>사업 분야</span></a><a href="#about"><span>회사소개</span></a><a href="notices.html"><span>전자공고</span></a><a href="#contact"><span>문의</span></a>
     </nav>
   </div>
 </header>
@@ -270,6 +276,47 @@ a { color: inherit; text-decoration: none; }
 </footer>
 <script src="script.js" defer></script>
 <script>
+{
+  const header = document.querySelector('.site-header');
+  const canvas = header.querySelector('.header-paint');
+  const context = canvas.getContext('2d', { alpha: false });
+  const labels = header.querySelectorAll('.brand-name, .primary-nav a span');
+  const mobile = matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse)');
+  const forcedColors = matchMedia('(forced-colors: active)');
+
+  // Paint the mobile background and letterforms together for browsers that recolor CSS.
+  function drawHeader() {
+    const useCanvas = context && mobile.matches && !forcedColors.matches;
+    if (useCanvas) {
+      const bounds = header.getBoundingClientRect();
+      const pixelRatio = window.devicePixelRatio;
+      canvas.width = Math.round(bounds.width * pixelRatio);
+      canvas.height = Math.round(header.clientHeight * pixelRatio);
+      context.scale(pixelRatio, pixelRatio);
+      context.fillStyle = '#fff';
+      context.fillRect(0, 0, bounds.width + 1, header.clientHeight + 1);
+      context.textBaseline = 'middle';
+      for (const label of labels) {
+        const rect = label.getBoundingClientRect();
+        const style = getComputedStyle(label);
+        context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        if ('letterSpacing' in context) context.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
+        context.fillStyle = label.classList.contains('brand-name') ? '#191d25' : '#424955';
+        context.fillText(label.textContent, rect.left - bounds.left, rect.top - bounds.top + rect.height / 2);
+      }
+    }
+    canvas.hidden = !useCanvas;
+    header.classList.toggle('has-header-paint', Boolean(useCanvas));
+  }
+
+  if (context) {
+    drawHeader();
+    window.addEventListener('resize', drawHeader);
+    forcedColors.addEventListener?.('change', drawHeader);
+    document.fonts?.ready.then(drawHeader);
+  }
+}
+
 const inquiryForm = document.getElementById('inquiry-form');
 const inquiryTopic = document.getElementById('inquiry-topic');
 const inquiryMessage = document.getElementById('inquiry-message');
