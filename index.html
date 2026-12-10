@@ -57,48 +57,14 @@ a { color: inherit; text-decoration: none; }
 .hero h1 { font-size: clamp(2.52rem, 6.2vw, 5.95rem); line-height: 1.1; letter-spacing: -.071em; font-weight: 820; }
 .hero h1 span { color: var(--orange); }
 .pill-link { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 9px 15px; border-radius: 7px; font: inherit; font-size: 14px; font-weight: 720; }
-.hero .pill-link { margin-top: 23px; background: var(--orange); color: #20120e; }
-.hero .pill-link:hover, .inquiry-form button:hover { background: #ffac8a; }
 .hero-art {
-  position: relative;
-  isolation: isolate;
-  aspect-ratio: 1.36;
-  display: grid;
-  place-items: center;
+  aspect-ratio: 1.44;
   overflow: hidden;
-  border: 1px solid #45414a;
+  border: 1px solid var(--line);
   border-radius: 15px;
-  background:
-    radial-gradient(ellipse at 63% 43%, #754b3d8c, transparent 72%),
-    linear-gradient(135deg, #222735, #171a21 76%);
+  background: #191d25;
 }
-.hero-art::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: linear-gradient(#bbc5df20 1px, transparent 1px), linear-gradient(90deg, #bbc5df20 1px, transparent 1px);
-  background-position: center;
-  background-size: 32px 32px;
-}
-.hero-art::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 46%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  z-index: -1;
-  border: 1px solid #ced3df42;
-  border-radius: 50%;
-  box-shadow: 0 0 0 27px #ccd5ff10, 0 0 0 49px #ccd5ff0c;
-}
-.dot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 31%; aspect-ratio: 1; gap: 10%; rotate: -12deg; }
-.dot-grid span { border-radius: 22%; border: 1px solid #ffffff4a; background: linear-gradient(145deg, #697589, #363d4d); box-shadow: 0 5px 0 #10141bc7; }
-.dot-grid span:nth-child(3), .dot-grid span:nth-child(5), .dot-grid span:nth-child(9) {
-  background: linear-gradient(145deg, #ffbb96, #ef6f41 75%); border-color: #ffd6bc9c; box-shadow: 0 5px 0 #743c2e, 0 0 23px #ff8a5548;
-}
+.hero-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .section-heading { margin-bottom: 14px; }
 .section-heading h2, .about h2, .contact h2 { font-size: clamp(1.38rem, 2.55vw, 2rem); line-height: 1.25; letter-spacing: -.045em; }
 .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
@@ -156,6 +122,7 @@ a { color: inherit; text-decoration: none; }
 .inquiry-form select { min-height: 44px; }
 .inquiry-form textarea { resize: vertical; }
 .inquiry-form button { justify-self: start; border: 0; cursor: pointer; background: var(--orange); color: #20120e; }
+.inquiry-form button:hover { background: #ffac8a; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 .footer-row, .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 17px; }
 .footer-row { justify-content: space-between; padding-block: 8px; }
@@ -174,10 +141,7 @@ a { color: inherit; text-decoration: none; }
   .primary-nav { width: 100%; justify-content: space-between; gap: 0 6px; font-size: 13px; }
   .hero { padding-block: 31px 34px; grid-template-columns: 1fr; gap: 17px; }
   .hero h1 { font-size: clamp(2.12rem, 8.8vw, 3rem); line-height: 1.12; }
-  .hero .pill-link { margin-top: 15px; }
-  .hero-art { aspect-ratio: 3.05; }
-  .hero-art::after { width: 25%; }
-  .dot-grid { width: 19%; }
+  .hero-art { aspect-ratio: 1.7; }
   .product-grid, .business-grid, .contact { grid-template-columns: 1fr; }
   .product-grid { grid-auto-rows: auto; gap: 9px; }
   .product { padding: 14px; }
@@ -206,14 +170,9 @@ a { color: inherit; text-decoration: none; }
   <section class="hero wrap" aria-labelledby="hero-title">
     <div>
       <h1 id="hero-title">더 편한 생활,<br><span>더 여유로운 하루.</span></h1>
-      <a class="pill-link" href="#products">나인닷 제품 보기</a>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="dot-grid">
-        <span></span><span></span><span></span>
-        <span></span><span></span><span></span>
-        <span></span><span></span><span></span>
-      </div>
+    <div class="hero-art">
+      <img src="assets/9dot-hero.webp" fetchpriority="high" alt="주황색과 검은색 타일로 표현한 나인닷의 아홉 점">
     </div>
   </section>
 
