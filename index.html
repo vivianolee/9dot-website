@@ -128,8 +128,23 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .facts .wide { grid-column: 1 / -1; }
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 27px 0 40px; }
 .contact p { margin-top: 10px; }
-.contact-links { display: grid; align-content: start; font-weight: 700; }
-.contact-links a { width: fit-content; }
+.contact .inline-link { width: fit-content; }
+.inquiry-form { display: grid; align-content: start; gap: 7px; }
+.inquiry-form[hidden] { display: none; }
+.inquiry-form label { font-size: 14px; font-weight: 700; }
+.inquiry-form select, .inquiry-form textarea {
+  width: 100%; min-width: 0; margin: 0 0 6px; padding: 10px 12px;
+  border: 1px solid #bdb6a9; border-radius: 8px;
+  background: #fbf9f4; color: var(--ink); font: inherit;
+}
+.inquiry-form select { min-height: 44px; }
+.inquiry-form textarea { resize: vertical; }
+.inquiry-form button {
+  justify-self: start; border: 0; cursor: pointer;
+  background: var(--ink); color: white;
+}
+.inquiry-form button:hover { background: #4a3f36; }
+.inquiry-form :is(select, textarea, button):focus-visible { outline: 2px solid var(--dark-orange); outline-offset: 3px; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .footer-row, .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 19px; }
 .footer-row { justify-content: space-between; padding-block: 15px; }
@@ -248,11 +263,20 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
   </section>
 
   <section class="wrap contact" id="contact" aria-labelledby="contact-title">
-    <div><h2 id="contact-title">문의 및 제휴</h2><p>소프트웨어 개발, 디자인, 제품 제휴에 관한 문의를 받습니다.</p></div>
-    <div class="contact-links">
+    <div>
+      <h2 id="contact-title">문의 및 제휴</h2>
+      <p>제품 도입, 디자인, 개발 및 제휴에 관한 문의를 받습니다.</p>
       <a class="inline-link" href="mailto:9dot2026@gmail.com">9dot2026@gmail.com</a>
-      <a class="inline-link" href="tel:+821039272470">010-3927-2470</a>
     </div>
+    <form class="inquiry-form" id="inquiry-form" hidden>
+      <label for="inquiry-topic">문의 분야</label>
+      <select id="inquiry-topic">
+        <option>회사·제휴</option><option>KASA9</option><option>DLIVE 9</option><option>카사 견적앱</option><option>울타리</option>
+      </select>
+      <label for="inquiry-message">문의 내용</label>
+      <textarea id="inquiry-message" rows="3" maxlength="500" required></textarea>
+      <button type="submit" class="pill-link">이메일 앱에서 보내기</button>
+    </form>
   </section>
 </main>
 <footer class="site-footer">
@@ -262,5 +286,17 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
   </div>
 </footer>
 <script src="script.js" defer></script>
+<script>
+const inquiryForm = document.getElementById('inquiry-form');
+const inquiryTopic = document.getElementById('inquiry-topic');
+const inquiryMessage = document.getElementById('inquiry-message');
+inquiryForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const subject = encodeURIComponent('[9DOT] ' + inquiryTopic.value + ' 문의');
+  const body = encodeURIComponent(inquiryMessage.value.trim());
+  window.location.href = 'mailto:9dot2026@gmail.com?subject=' + subject + '&body=' + body;
+});
+inquiryForm.hidden = false;
+</script>
 </body>
 </html>
