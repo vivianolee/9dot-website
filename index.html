@@ -41,7 +41,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .site-header { border-bottom: 1px solid var(--line); }
 .nav-wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; padding: 9px 0; white-space: nowrap; }
-.brand-mark { display: block; width: 27px; height: 31px; overflow: hidden; }
+.brand-mark { display: block; width: 27px; height: 31px; overflow: hidden; mix-blend-mode: multiply; }
 .brand-name { font: 800 23px/1 Arial, sans-serif; letter-spacing: -.045em; }
 .primary-nav { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(14px, 3vw, 36px); font-size: 14px; font-weight: 650; }
 .primary-nav a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -65,7 +65,22 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
   border-radius: 28px;
 }
 .hero-art::before { content: ""; position: absolute; z-index: -1; inset: 11%; border: 1px solid #ad9f8d; border-radius: 50%; }
-.hero-art svg { width: 53%; height: 62%; overflow: hidden; }
+ .dot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 56%;
+  aspect-ratio: 1;
+  gap: 7%;
+  transform: rotate(-10deg);
+}
+.dot-grid span {
+  border-radius: 20%;
+  background: #2b2925;
+  box-shadow: 0 5px #c8bdb0;
+}
+.dot-grid span:nth-child(3n + 1) { background: #eee8de; box-shadow: inset 0 0 0 1px #bfb2a2, 0 5px #c8bdb0; }
+.dot-grid span:nth-child(3),
+.dot-grid span:nth-child(9) { background: #fa7c4b; box-shadow: 0 5px #bd5832; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 18px; }
 .section-heading h2, .about h2, .contact h2 { font-size: clamp(1.7rem, 3.1vw, 2.55rem); line-height: 1.2; letter-spacing: -.055em; }
 .feature {
@@ -167,7 +182,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
   .hero .pill-link { margin-top: 19px; }
   .hero-art { aspect-ratio: 2.8 / 1; }
   .hero-art::before { inset: 8% auto; width: auto; aspect-ratio: 1; }
-  .hero-art svg { width: 23%; height: 77%; }
+  .dot-grid { width: 23%; }
   .feature { grid-template-columns: 1fr; padding: 21px; border-radius: 18px; gap: 21px; }
   .feature h3 { margin-bottom: 12px; }
   .feature-visual { min-height: 250px; }
@@ -198,7 +213,11 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
       <a class="pill-link" href="#products">나인닷 제품 보기</a>
     </div>
     <div class="hero-art" aria-hidden="true">
-      <svg viewBox="407 247 425 492"><image href="assets/ninedot-original.png" width="1254" height="1254"/></svg>
+      <div class="dot-grid">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
     </div>
   </section>
 
