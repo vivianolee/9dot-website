@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="주식회사 나인닷은 DLIVE 9, KASA9, 카사 견적앱, 울타리를 만드는 소프트웨어·디자인 회사입니다.">
-<meta name="theme-color" content="#111318">
+<meta name="theme-color" content="#f3f4f6">
 <meta property="og:title" content="9DOT 나인닷 | 더 편한 생활, 더 여유로운 하루">
 <meta property="og:description" content="운전, 인테리어, 시공 업무와 돌봄의 번거로움을 줄이는 나인닷의 제품을 소개합니다.">
 <meta property="og:type" content="website">
@@ -39,14 +39,20 @@ a { color: inherit; text-decoration: none; }
 .wrap { width: var(--shell); margin-inline: auto; }
 .skip-link { position: absolute; left: 12px; top: -100px; z-index: 5; padding: 10px 14px; background: var(--surface); }
 .skip-link:focus { top: 12px; }
-.site-header { border-bottom: 1px solid var(--line); }
+.site-header {
+  background: #f3f4f6;
+  color: #191d25;
+  border-bottom: 1px solid #d9dde4;
+}
+.site-header a:focus-visible { outline-color: #9b3a18; }
 .nav-wrap { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; padding-block: 8px; white-space: nowrap; }
 .brand-mark { display: block; width: 24px; height: 28px; overflow: hidden; border-radius: 3px; }
 .brand-name { font: 800 24px/1 Arial, sans-serif; letter-spacing: -.04em; }
-.primary-nav { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(12px, 2.6vw, 33px); color: var(--muted); font-size: 14px; font-weight: 630; }
+.primary-nav { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(12px, 2.6vw, 33px); color: #424955; font-size: 14px; font-weight: 630; }
 .primary-nav a { display: inline-flex; align-items: center; min-height: 44px; }
-.primary-nav a:hover, .footer-links a:hover { color: var(--ink); }
+.primary-nav a:hover { color: #9b3a18; }
+.footer-links a:hover { color: var(--ink); }
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, .61fr);
