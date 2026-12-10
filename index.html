@@ -1,79 +1,296 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="주식회사 나인닷 — 소프트웨어 개발과 디자인. 카사9, 카사 견적앱, 울타리를 만듭니다." />
-<meta name="theme-color" content="#f7f7f2" />
-<meta property="og:title" content="NINE DOT | Software &amp; Design" />
-<meta property="og:description" content="소프트웨어 개발과 디자인을 함께합니다." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://9dot.life" />
-<title>NINE DOT | Software &amp; Design</title>
-<link rel="icon" href="assets/ninedot-favicon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="styles-20261018-0444.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="주식회사 나인닷은 DLIVE 9, KASA9, 카사 견적앱, 울타리를 만드는 소프트웨어·디자인 회사입니다.">
+<meta name="theme-color" content="#f4f1ea">
+<meta property="og:title" content="9DOT 나인닷 | 좋은 아이디어를 실제로 작동하게">
+<meta property="og:description" content="자동 주차 기록 앱 DLIVE 9부터 인테리어 플랫폼 KASA9까지, 나인닷이 만드는 제품을 소개합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://9dot.life/">
+<link rel="canonical" href="https://9dot.life/">
+<link rel="icon" href="assets/ninedot-favicon.svg" type="image/svg+xml">
+<title>9DOT 나인닷 | Software &amp; Design</title>
+<style>
+:root {
+  --paper: #f4f1ea;
+  --ink: #201f1d;
+  --muted: #58564e;
+  --line: #d8d2c7;
+  --orange: #ff8050;
+  --dark-orange: #963915;
+  --shell: min(1200px, calc(100% - 88px));
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 22px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.65 "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+h1, h2, h3, p, dl, dd, ul { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.wrap { width: var(--shell); margin-inline: auto; }
+.skip-link { position: absolute; left: 12px; top: -100px; z-index: 5; padding: 12px; background: white; }
+.skip-link:focus { top: 12px; }
+.site-header { border-bottom: 1px solid var(--line); }
+.nav-wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; padding: 9px 0; white-space: nowrap; }
+.brand-mark { display: block; width: 27px; height: 31px; overflow: hidden; }
+.brand-name { font: 800 23px/1 Arial, sans-serif; letter-spacing: -.045em; }
+.primary-nav { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(14px, 3vw, 36px); font-size: 14px; font-weight: 650; }
+.primary-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.primary-nav a:hover, .inline-link:hover, .footer-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .55fr); align-items: center; gap: 32px; padding-block: clamp(76px, 9vw, 130px); }
+.hero h1 { font-size: clamp(3.05rem, 6.35vw, 5.95rem); line-height: 1.1; letter-spacing: -.08em; font-weight: 820; margin-bottom: 24px; }
+.hero p { max-width: 34rem; font-size: clamp(1rem, 1.6vw, 1.24rem); color: var(--muted); }
+.pill-link { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 10px 19px; border-radius: 99px; font-size: 14px; font-weight: 720; }
+.hero .pill-link { margin-top: 28px; background: var(--ink); color: white; }
+.hero .pill-link:hover { background: #4a3f36; }
+.hero-art {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  background-color: #eae4d9;
+  background-image: linear-gradient(#d3cabb 1px, transparent 1px), linear-gradient(90deg, #d3cabb 1px, transparent 1px);
+  background-size: 12.5% 12.5%;
+  border: 1px solid #d3cabb;
+  border-radius: 28px;
+}
+.hero-art::before { content: ""; position: absolute; z-index: -1; inset: 11%; border: 1px solid #ad9f8d; border-radius: 50%; }
+.hero-art svg { width: 53%; height: 62%; overflow: hidden; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 18px; }
+.section-heading h2, .about h2, .contact h2 { font-size: clamp(1.7rem, 3.1vw, 2.55rem); line-height: 1.2; letter-spacing: -.055em; }
+.feature {
+  color: #fbf6ef;
+  background: #242321;
+  border-radius: 26px;
+  padding: clamp(28px, 5vw, 68px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr);
+  gap: clamp(20px, 5vw, 70px);
+  align-items: center;
+}
+.feature-copy { min-width: 0; }
+.feature h3 { font: 800 clamp(2.85rem, 6.8vw, 6.1rem)/1 Arial, sans-serif; letter-spacing: -.072em; margin: 8px 0 18px; }
+.feature h3 span { color: var(--orange); }
+.product-category { font-size: 14px; font-weight: 700; }
+.feature .product-category { color: #ffc9ad; }
+.feature-intro { font-size: clamp(1.07rem, 2.25vw, 1.58rem); line-height: 1.4; font-weight: 740; letter-spacing: -.03em; }
+.feature-list { display: grid; list-style: none; padding: 0; margin: 23px 0 25px; color: #ddd6cc; }
+.feature-list li { padding: 9px 0; border-top: 1px solid #4c4741; font-size: 15px; }
+.feature-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.feature-links .pill-link { color: #211b17; background: var(--orange); }
+.feature-links .pill-link:hover { background: #ff9d75; }
+.feature-links .status { color: #f4c5ad; font-size: 13px; }
+.feature-visual {
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: radial-gradient(circle at 65% 38%, #734c39, transparent 63%), radial-gradient(circle at 22% 83%, #3c3028, #302c29 74%);
+}
+.phone {
+  width: min(208px, 72%);
+  color: #f9f8f3;
+  background: #17181c;
+  border: 1px solid #6f6158;
+  box-shadow: 0 14px 30px #15131088;
+  border-radius: 28px;
+  padding: 17px 13px 14px;
+  transform: rotate(-5deg);
+  font-size: 12px;
+}
+.phone h4 { margin: 9px 0 8px; font-size: 12px; font-weight: 600; }
+.phone-logo { font: 800 16px/1 Arial, sans-serif; letter-spacing: .02em; }
+.phone-logo span { color: var(--orange); }
+.parking-visual { background: #272835; border: 1px solid #373943; border-radius: 13px; padding: 10px 8px 8px; text-align: center; }
+.parking-ring { display: grid; place-items: center; width: 82%; aspect-ratio: 1; margin-inline: auto; border-radius: 50%; background: repeating-radial-gradient(circle, #52525c 0 1px, #242531 1px 17px); border: 1px solid #595a64; }
+.parking-ring b { display: grid; place-items: center; width: 45%; aspect-ratio: 1; background: var(--orange); border-radius: 12px; color: #1d1c1c; font: 800 clamp(17px, 3vw, 30px)/1 Arial, sans-serif; transform: rotate(-9deg); }
+.phone-actions { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+.phone-actions span { display: inline-grid; place-items: center; flex: 1; min-height: 26px; padding: 3px; border-radius: 5px; background: #363740; font-size: 10px; }
+.phone-note { text-align: center; margin-top: 8px; font-size: 10px; color: #d9d2ca; }
+.product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.product {
+  display: flex; flex-direction: column; align-items: flex-start;
+  min-width: 0; border: 1px solid var(--line); border-radius: 18px;
+  background: #fbf9f4; padding: clamp(20px, 3vw, 34px);
+}
+.product.kasa9 { background: #e9ece0; border-color: #d5dbcc; }
+.product.ultari { background: #f1e9df; }
+.product .product-category { color: var(--muted); }
+.product h3 { font-size: clamp(1.65rem, 3vw, 2.55rem); letter-spacing: -.065em; line-height: 1.1; margin: 11px 0 14px; }
+.product p + .status, .product .inline-link { margin-top: auto; }
+.product-description { margin-bottom: 15px; color: #4d4b45; font-size: 15px; }
+.inline-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--dark-orange); font-weight: 740; }
+.product .status { font-size: 13px; font-weight: 680; color: var(--muted); }
+.section-space { margin-top: clamp(66px, 10vw, 128px); }
+.business-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.business-grid article { border-top: 1px solid var(--line); padding-top: 16px; }
+.business-grid h3 { font-size: 19px; margin-bottom: 8px; }
+.business-grid p, .about p, .contact p { color: var(--muted); }
+.about { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: clamp(24px, 6vw, 78px); padding-block: 26px; border-block: 1px solid var(--line); }
+.about p { margin: 12px 0 7px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 17px; font-size: 14px; }
+.facts div { min-width: 0; }
+.facts dt { font-size: 13px; font-weight: 750; color: var(--muted); margin-bottom: 2px; }
+.facts .wide { grid-column: 1 / -1; }
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 27px 0 40px; }
+.contact p { margin-top: 10px; }
+.contact-links { display: grid; align-content: start; font-weight: 700; }
+.contact-links a { width: fit-content; }
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.footer-row, .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 19px; }
+.footer-row { justify-content: space-between; padding-block: 15px; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 790px) {
+  :root { --shell: calc(100% - 40px); }
+  .hero { grid-template-columns: minmax(0,1fr) minmax(0,.45fr); gap: 18px; }
+  .hero-art { border-radius: 16px; }
+  .feature { grid-template-columns: minmax(0,1fr) minmax(0,.74fr); }
+  .feature-visual { min-height: 295px; }
+  .product-grid { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-width: 560px) {
+  :root { --shell: calc(100% - 32px); }
+  .nav-wrap { min-height: 0; flex-wrap: wrap; gap: 0; padding-top: 12px; }
+  .primary-nav { width: 100%; justify-content: space-between; gap: 2px 8px; font-size: 13px; }
+  .hero { padding-block: 44px 49px; grid-template-columns: 1fr; gap: 22px; }
+  .hero h1 { font-size: clamp(2.15rem, 9.3vw, 3.4rem); margin-bottom: 13px; }
+  .hero .pill-link { margin-top: 19px; }
+  .hero-art { aspect-ratio: 2.8 / 1; }
+  .hero-art::before { inset: 8% auto; width: auto; aspect-ratio: 1; }
+  .hero-art svg { width: 23%; height: 77%; }
+  .feature { grid-template-columns: 1fr; padding: 21px; border-radius: 18px; gap: 21px; }
+  .feature h3 { margin-bottom: 12px; }
+  .feature-visual { min-height: 250px; }
+  .phone { width: 148px; }
+  .business-grid, .about, .contact { grid-template-columns: 1fr; gap: 15px; }
+  .footer-row { align-items: flex-start; flex-direction: column; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로가기</a>
-<header class="site-header" id="top" style="position:relative;top:auto;">
- <div class="container nav-wrap">
-  <a class="brand" href="#top" aria-label="NINE DOT 홈"><span class="brand-lockup" aria-hidden="true" style="display:inline-flex;align-items:center;gap:12px;width:160px;height:34px;overflow:hidden;flex:none;">
-   <svg xmlns="http://www.w3.org/2000/svg" width="28" height="33" viewBox="407 247 425 492" style="display:block;width:28px;height:33px;overflow:hidden;flex:none;"><image href="assets/ninedot-original.png" width="1254" height="1254" /></svg>
-   <svg xmlns="http://www.w3.org/2000/svg" width="120" height="29" viewBox="272 810 710 170" style="display:block;width:120px;height:29px;overflow:hidden;flex:none;"><image href="assets/ninedot-original.png" width="1254" height="1254" /></svg>
-  </span></a>
-  <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span class="sr-only">메뉴 열기</span></button>
-  <nav id="primary-nav" class="primary-nav" aria-label="주요 메뉴"><a href="#products">서비스</a><a href="#about">회사소개</a><a href="notices.html">전자공고</a><a href="#contact">문의 <span aria-hidden="true">↗</span></a></nav>
- </div>
+<header class="site-header" id="top">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="#top" aria-label="9DOT 나인닷 홈">
+      <svg class="brand-mark" aria-hidden="true" viewBox="407 247 425 492"><image href="assets/ninedot-original.png" width="1254" height="1254"/></svg>
+      <span class="brand-name">9DOT</span>
+    </a>
+    <nav class="primary-nav" aria-label="주요 메뉴">
+      <a href="#products">제품</a><a href="#services">사업 분야</a><a href="#about">회사소개</a><a href="notices.html">전자공고</a><a href="#contact">문의</a>
+    </nav>
+  </div>
 </header>
 <main id="main">
- <section class="hero container" aria-labelledby="hero-title">
-  <div class="hero-topline"><p>SOFTWARE / DESIGN</p><p>WEB · MOBILE · AI</p></div>
-  <h1 id="hero-title">소프트웨어 개발과<br /><span>디자인을 함께합니다.</span></h1>
-  <div class="hero-bottom"><p>웹·모바일 서비스와 AI 소프트웨어를 개발하고,<br class="desktop-break" /> 사용자 화면과 공간을 디자인합니다.</p><a class="text-link" href="#products">서비스 보기 <span aria-hidden="true">↓</span></a></div>
- </section>
- <section id="products" class="section container" aria-labelledby="products-title">
-  <div class="section-heading"><div class="section-index">01 / SERVICES</div><h2 id="products-title">나인닷의 서비스</h2></div>
-  <div class="project-grid">
-   <article class="project project-kasa9">
-    <div class="project-top"><p>인테리어 플랫폼</p><span>01</span></div>
-    <h3>KASA9<span class="project-period" aria-hidden="true">.</span></h3>
-    <div class="project-bottom"><p class="project-title">자재 선택부터 예상견적까지</p><p>거실·침실 시뮬레이션에서 벽지와 바닥재를 비교하고 예상견적을 확인합니다. 인테리어 매거진, 브랜드관, 재고특가도 함께 제공합니다.</p><a class="project-link" href="https://kasa9.co.kr" target="_blank" rel="noopener">카사9 바로가기 <span aria-hidden="true">↗</span></a></div>
-   </article>
-   <article class="project project-estimate">
-    <div class="project-top"><p>시공업체용 견적앱</p><span>02</span></div><h3>카사<span class="project-sub">KASA</span></h3>
-    <div class="project-bottom"><p>도배·바닥재 등 공종별 견적을 작성하고, 고객과 견적 내역을 관리하는 앱입니다.</p><span class="project-status">시험 운영 중</span></div>
-   </article>
-   <article class="project project-ultari">
-    <div class="project-top"><p>어르신 돌봄 서비스</p><span>03</span></div><h3>울타리<span class="project-sub">ULTARI</span></h3>
-    <div class="project-bottom"><p>홈캠과 허브, 보호자 앱을 연결해 어르신의 생활 기록과 알림을 확인하는 서비스를 개발합니다.</p><span class="project-status">개발·테스트 중</span></div>
-   </article>
-  </div>
- </section>
- <section id="services" class="section container" aria-labelledby="business-title">
-  <div class="section-heading"><div class="section-index">02 / BUSINESS</div><h2 id="business-title">사업 분야</h2></div>
-  <div class="business-list">
-   <article><span class="row-index">01</span><h3>소프트웨어 개발</h3><p>웹·모바일 서비스, 관리 시스템과 구독형 소프트웨어를 기획하고 개발합니다.</p></article>
-   <article><span class="row-index">02</span><h3>AI 기능 개발</h3><p>이미지 분석, 데이터 처리와 업무 자동화 등 서비스에 필요한 AI 기능을 구현합니다.</p></article>
-   <article><span class="row-index">03</span><h3>디자인</h3><p>웹·앱의 화면과 사용 흐름을 설계하고, 인테리어와 공간 디자인을 제안합니다.</p></article>
-  </div>
- </section>
- <section id="about" class="section about-section" aria-labelledby="about-title"><div class="container about-grid">
-  <div class="about-intro"><div class="section-index">03 / COMPANY</div><h2 id="about-title">회사소개</h2><p>나인닷은 소프트웨어 개발과 디자인을 함께하는 회사입니다. 웹·모바일 서비스, AI 기능 개발, 인테리어 디자인을 주요 사업으로 합니다.</p><p>인테리어 플랫폼 카사9, 시공업체를 위한 카사 견적앱, 어르신 돌봄 서비스 울타리를 개발하고 있습니다.</p><a class="text-link" href="notices.html">전자공고 <span aria-hidden="true">↗</span></a></div>
-  <dl class="company-facts">
-   <div><dt>회사명</dt><dd>주식회사 나인닷<br /><span class="muted">9DOT Co., Ltd.</span></dd></div>
-   <div><dt>대표자</dt><dd>이환기</dd></div>
-   <div><dt>법인 현황</dt><dd>법인 설립 및 사업자등록 완료</dd></div>
-   <div><dt>사업자등록번호</dt><dd>237-81-04418</dd></div>
-   <div><dt>법인등록번호</dt><dd>164211-0004959</dd></div>
-   <div><dt>개업일</dt><dd>2026년 9월 30일</dd></div>
-   <div><dt>본점</dt><dd>충청남도 금산군 금성면 화엄로 329</dd></div>
-   <div><dt>등록 자료</dt><dd><a href="assets/business-registration.jpg" target="_blank" rel="noopener">사업자등록증 보기 ↗</a></dd></div>
-  </dl>
- </div></section>
- <section id="contact" class="section container contact-section" aria-labelledby="contact-title">
-  <div class="section-index">04 / CONTACT</div><div class="contact-grid"><div><h2 id="contact-title">문의 및 제휴</h2><p>소프트웨어 개발, 디자인, 서비스 제휴에 관한<br class="desktop-break" /> 문의를 받습니다.</p></div><div class="contact-details"><a class="contact-email" href="mailto:9dot2026@gmail.com">9dot2026@gmail.com <span aria-hidden="true">↗</span></a><a class="contact-phone" href="tel:+821039272470">010-3927-2470</a></div></div>
- </section>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div>
+      <h1 id="hero-title">좋은 아이디어를<br>실제로 작동하게.</h1>
+      <p>충남 금산에서 웹·모바일 서비스와 AI 소프트웨어를 만들고, 화면과 공간을 디자인합니다.</p>
+      <a class="pill-link" href="#products">나인닷 제품 보기</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="407 247 425 492"><image href="assets/ninedot-original.png" width="1254" height="1254"/></svg>
+    </div>
+  </section>
+
+  <section class="wrap" id="products" aria-labelledby="products-title">
+    <div class="section-heading"><h2 id="products-title">나인닷의 제품</h2></div>
+    <article class="feature" id="dlive9" aria-labelledby="dlive-title">
+      <div class="feature-copy">
+        <p class="product-category">운전 생활 앱</p>
+        <h3 id="dlive-title">DLIVE <span>9</span></h3>
+        <p class="feature-intro">주차한 곳과 다시 가고 싶은 곳을 한 앱에.</p>
+        <ul class="feature-list">
+          <li>차량 블루투스 연결이 끊기면 주차 위치를 자동 기록</li>
+          <li>음성으로 맛집·카페·출사지를 저장하고 검색</li>
+          <li>주차 위치 길 안내, 정비 기록과 검사 일정 관리</li>
+        </ul>
+        <div class="feature-links">
+          <a class="pill-link" href="mailto:9dot2026@gmail.com?subject=DLIVE%209%20%EB%AC%B8%EC%9D%98">DLIVE 9 문의</a>
+          <span class="status">출시 준비 중</span>
+        </div>
+      </div>
+      <div class="feature-visual" aria-hidden="true">
+        <div class="phone">
+          <div class="phone-logo">DLIVE <span>9</span></div>
+          <h4>최근 주차</h4>
+          <div class="parking-visual">
+            <div class="parking-ring"><b>P</b></div>
+            <div class="phone-actions"><span>길 안내</span><span>지하층 사진</span></div>
+          </div>
+          <p class="phone-note">화면 예시</p>
+        </div>
+      </div>
+    </article>
+    <div class="product-grid">
+      <article class="product kasa9">
+        <p class="product-category">인테리어 플랫폼</p><h3>KASA9</h3>
+        <p class="product-description">거실과 침실에 벽지·바닥재를 적용하고 예상견적을 확인합니다. 매거진, 브랜드관과 재고특가도 이용할 수 있습니다.</p>
+        <a class="inline-link" href="https://kasa9.co.kr">KASA9 바로가기</a>
+      </article>
+      <article class="product">
+        <p class="product-category">시공업체용 견적앱</p><h3>카사 견적앱</h3>
+        <p class="product-description">도배와 바닥재 등 공종별 견적을 작성하고, 고객과 견적 내역을 관리합니다.</p>
+        <p class="status">시험 운영 중</p>
+      </article>
+      <article class="product ultari">
+        <p class="product-category">어르신 돌봄 서비스</p><h3>울타리</h3>
+        <p class="product-description">홈캠과 허브, 보호자 앱을 연결해 어르신의 생활 기록과 알림을 확인할 수 있도록 개발하고 있습니다.</p>
+        <p class="status">개발·테스트 중</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section-space" id="services" aria-labelledby="services-title">
+    <div class="section-heading"><h2 id="services-title">사업 분야</h2></div>
+    <div class="business-grid">
+      <article><h3>소프트웨어 개발</h3><p>웹·모바일 서비스와 업무 관리 시스템을 기획하고 개발합니다.</p></article>
+      <article><h3>AI 기능 개발</h3><p>이미지 분석, 데이터 처리와 반복 업무 자동화 기능을 구현합니다.</p></article>
+      <article><h3>디자인</h3><p>웹·앱의 화면과 사용 흐름을 설계하고, 인테리어와 공간 디자인을 제안합니다.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap about section-space" id="about" aria-labelledby="about-title">
+    <div>
+      <h2 id="about-title">회사소개</h2>
+      <p>주식회사 나인닷은 일상에서 쓰는 소프트웨어와 공간을 디자인하는 회사입니다.</p>
+      <a class="inline-link" href="notices.html">전자공고 보기</a>
+    </div>
+    <dl class="facts">
+      <div><dt>회사명</dt><dd>주식회사 나인닷<br>9DOT Co., Ltd.</dd></div>
+      <div><dt>대표자</dt><dd>이환기</dd></div>
+      <div><dt>사업자등록번호</dt><dd>237-81-04418</dd></div>
+      <div><dt>법인등록번호</dt><dd>164211-0004959</dd></div>
+      <div><dt>법인 현황</dt><dd>법인 설립 및 사업자등록 완료</dd></div>
+      <div><dt>개업일</dt><dd>2026년 9월 30일</dd></div>
+      <div class="wide"><dt>본점</dt><dd>충청남도 금산군 금성면 화엄로 329</dd></div>
+      <div class="wide"><dt>등록 자료</dt><dd><a class="inline-link" href="assets/business-registration.jpg">사업자등록증 보기</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap contact" id="contact" aria-labelledby="contact-title">
+    <div><h2 id="contact-title">문의 및 제휴</h2><p>소프트웨어 개발, 디자인, 제품 제휴에 관한 문의를 받습니다.</p></div>
+    <div class="contact-links">
+      <a class="inline-link" href="mailto:9dot2026@gmail.com">9dot2026@gmail.com</a>
+      <a class="inline-link" href="tel:+821039272470">010-3927-2470</a>
+    </div>
+  </section>
 </main>
-<footer class="site-footer"><div class="container footer-top"><p>9DOT Co., Ltd.</p><a href="#top">맨 위로 <span aria-hidden="true">↑</span></a></div><div class="container footer-bottom"><p>© <span id="year">2026</span> 9DOT Co., Ltd.</p><div><a href="notices.html">전자공고</a><a href="assets/business-registration.jpg" target="_blank" rel="noopener">사업자등록증</a></div></div></footer>
-<script src="script.js"></script>
-</body></html>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>© <span id="year">2026</span> 9DOT Co., Ltd.</p>
+    <div class="footer-links"><a href="notices.html">전자공고</a><a href="assets/business-registration.jpg">사업자등록증</a><a href="#top">맨 위로</a></div>
+  </div>
+</footer>
+<script src="script.js" defer></script>
+</body>
+</html>
