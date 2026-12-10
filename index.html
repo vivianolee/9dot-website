@@ -66,9 +66,10 @@ a { color: inherit; text-decoration: none; }
 .hero-art {
   aspect-ratio: 1.44;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: #191d25;
+  mask-image:
+    linear-gradient(to right, transparent, black 25%, black 85%, transparent),
+    linear-gradient(to bottom, transparent, black 12%, black 77%, transparent);
+  mask-composite: intersect;
 }
 .hero-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .section-heading { margin-bottom: 14px; }
